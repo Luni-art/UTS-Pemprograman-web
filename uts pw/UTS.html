@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Mahasiswa</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f7;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+
+    .container {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 20px;
+      flex-wrap: wrap; /* agar tetap rapi di layar kecil */
+    }
+
+    section {
+      flex: 1;
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+      min-width: 250px;
+    }
+
+    h2 {
+      color: #007bff;
+      border-bottom: 2px solid #007bff;
+      padding-bottom: 5px;
+      margin-top: 0;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      margin-top: 15px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .info {
+      background-color: #cfcfcf;
+      border-left: 5px solid #a3a3a3;
+      padding: 10px;
+      border-radius: 5px;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #007bff;
+      color: white;
+    }
+
+    @media (max-width: 900px) {
+      .container {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📘 Data Mahasiswa</h1>
+
+  <div class="container">
+
+    <!-- Kolom 1: Form Input -->
+    <section>
+      <h2>Input Data</h2>
+      <form id="formMahasiswa">
+        <label>NAMA LENGKAP:</label>
+        <input type="text" id="nama" placeholder="Masukkan nama lengkap" required>
+
+        <label>NIM:</label>
+        <input type="text" id="nim" placeholder="Masukkan NIM" required>
+
+        <label>SEMESTER:</label>
+        <select id="semester" required>
+          <option value="">-- Pilih Semester --</option>
+          <option>1</option><option>2</option><option>3</option><option>4</option>
+          <option>5</option><option>6</option><option>7</option><option>8</option>
+        </select>
+
+         <label>Program Studi:</label>
+        <select id="prodi" required>
+          <option value="">-- Pilih Program Studi --</option>
+          <option>Teknik Informatika</option>
+          <option>Teknik Sipil</option>
+          <option>Teknik Geografi</option>
+          <option>Teknik Mesin</option>
+        </select>
+
+        <label>EMAIL:</label>
+        <input type="email" id="email" placeholder="Masukkan email aktif" required>
+
+        <button type="submit">Kirim Data</button>
+      </form>
+    </section>
+
+    <!-- Kolom 2: Informasi Pengiriman -->
+    <section>
+      <h2>Informasi Pengiriman</h2>
+      <div class="info" id="infoPengiriman">
+        <li>Apa yang terjadi saat Anda klik "Kirim Data"? </li>  
+        <li>  Data ditampilkan di Console</li>  
+        <li>  Data disimpan di array</li>    
+        <li>  Jumlah data di-update</li>       
+        <li>  Form akan kosong kembali</li>
+      </div>
+    </section>
+
+    <!-- Kolom 3: Tabel Mahasiswa -->
+    <section>
+      <h2>Tabel Mahasiswa</h2>
+      <table id="tabelMahasiswa">
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Nama</th>
+            <th>Info</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Data ditambahkan lewat JS -->
+        </tbody>
+      </table>
+    </section>
+
+  </div>
+
+  <script>
+    const form = document.getElementById('formMahasiswa');
+    const info = document.getElementById('infoPengiriman');
+    const tabelBody = document.querySelector('#tabelMahasiswa tbody');
+    let no = 1;
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      // Ambil data input
+      const nama = document.getElementById('nama').value;
+      const semester = document.getElementById('semester').value;
+      const prodi = document.getElementById('prodi').value;
+      const email = document.getElementById('email').value;
+
+      // Tambahkan ke tabel (No, Nama, Info = Prodi + Semester)
+      const row = tabelBody.insertRow();
+      row.innerHTML = `
+        <td>${no++}</td>
+        <td>${nama}</td>
+        <td>${prodi} - Semester ${semester}</td>
+      `;
+
+      // Tampilkan informasi pengiriman
+      const waktu = new Date().toLocaleString('id-ID');
+      info.innerHTML = `
+        <b>Data berhasil dikirim!</b><br><br>
+        Nama: ${nama}<br>
+        NIM: ${nim}<br>
+        Semester: ${semester}<br>
+        Program Studi: ${prodi}<br>
+        Email: ${email}<br><br>
+        Dikirim pada: ${waktu}
+      `;
+
+      // Reset form
+      form.reset();
+    });
+  </script>
+
+</body>
+</html>
